@@ -186,7 +186,9 @@ function esc(s) {
 }
 
 function parseTarget(value) {
-  let t = value.trim().replace(/^https?:\/\//, '').replace(/\/+$/, '');
+  let t = value.trim().replace(/^https?:\/\//, '');
+  let slash = t.indexOf('/');
+  if (slash >= 0) t = t.slice(0, slash);
   let host = t, port = 443;
   if (t.indexOf(']') >= 0) {
     let end = t.indexOf(']');

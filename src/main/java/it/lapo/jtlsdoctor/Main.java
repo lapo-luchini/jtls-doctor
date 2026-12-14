@@ -206,8 +206,9 @@ public final class Main {
         } else if (t.startsWith("http://")) {
             t = t.substring(7);
         }
-        while (t.endsWith("/")) {
-            t = t.substring(0, t.length() - 1);
+        int slash = t.indexOf('/');
+        if (slash >= 0) {
+            t = t.substring(0, slash);
         }
         String host;
         String port = "443";
